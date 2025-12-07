@@ -1,0 +1,209 @@
+/* File: style.css */
+/* Deskripsi: File CSS untuk mengatur tampilan dan gaya keseluruhan website CV pribadi */
+/* Fungsi: Menyediakan styling untuk semua halaman termasuk tema terang/gelap, */
+/*         komponen navbar, bagian hero, kartu artikel/portofolio, dan elemen lainnya */
+/* Pembuat: Harya Ananta Darma */
+/* Tanggal Pembuatan: [Sesuaikan dengan tanggal pembuatan] */
+/* Terakhir Diubah: 04/12/2025 */
+
+/* Import font Poppins dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Light Theme (Default) - Tema terang sebagai tema default */
+:root {
+    --primary-color: #f8f9fa;      /* Light Gray - Warna latar utama */
+    --secondary-color: #ffffff;     /* White - Warna latar komponen */
+    --text-color: #212529;         /* Dark Gray - Warna teks utama */
+    --text-secondary-color: #6c757d; /* Medium Gray - Warna teks sekunder */
+    --accent-color: #0d6efd;         /* Blue - Warna aksen utama */
+    --accent-hover-color: #0b5ed7;   /* Darker Blue - Warna aksen saat hover */
+    --border-color: #dee2e6;         /* Warna border */
+    --shadow-color: rgba(0,0,0,0.08); /* Warna bayangan */
+}
+
+/* Dark Theme - Tema gelap yang diaktifkan dengan class .dark-mode */
+.dark-mode {
+    --primary-color: #0a192f;      /* Navy - Warna latar utama untuk tema gelap */
+    --secondary-color: #112240;     /* Light Navy - Warna latar komponen untuk tema gelap */
+    --text-color: #ccd6f6;         /* Light Text - Warna teks utama untuk tema gelap */
+    --text-secondary-color: #8892b0; /* Slate - Warna teks sekunder untuk tema gelap */
+    --accent-color: #64ffda;         /* Green - Warna aksen utama untuk tema gelap */
+    --accent-hover-color: #64ffda;   /* Green (bisa berbeda jika diperlukan) */
+    --border-color: #2c3e50;         /* Warna border untuk tema gelap */
+    --shadow-color: rgba(0,0,0,0.2);  /* Warna bayangan untuk tema gelap */
+}
+
+/* Gaya dasar untuk elemen body */
+body {
+    font-family: 'Poppins', sans-serif;    /* Gunakan font Poppins */
+    background-color: var(--primary-color); /* Gunakan warna latar dari variabel */
+    color: var(--text-color);              /* Gunakan warna teks dari variabel */
+    padding-top: 70px;                     /* Padding atas untuk mengakomodasi navbar tetap */
+    transition: background-color 0.3s, color 0.3s; /* Transisi halus saat tema berubah */
+}
+
+/* Gaya untuk navbar dengan latar gelap */
+.bg-dark-nav {
+    background-color: var(--secondary-color) !important; /* Warna latar navbar */
+    border-bottom: 1px solid var(--border-color);       /* Border bawah */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);            /* Bayangan halus */
+    transition: background-color 0.3s, border-color 0.3s; /* Transisi saat tema berubah */
+}
+
+/* Gaya untuk brand dan link navigasi */
+.navbar-brand, .nav-link {
+    color: var(--text-color) !important;        /* Warna teks */
+    transition: color 0.3s ease;               /* Transisi halus saat warna berubah */
+}
+
+.nav-link.active, .navbar-brand:hover, .nav-link:hover {
+    color: var(--accent-color) !important;     /* Warna saat aktif atau hover */
+}
+
+/* Gaya untuk tombol toggle tema */
+#theme-toggler {
+    cursor: pointer;                          /* Kursor menjadi pointer */
+    font-size: 1.2rem;                      /* Ukuran ikon */
+    color: var(--text-secondary-color);      /* Warna ikon */
+}
+
+#theme-toggler:hover {
+    color: var(--accent-color);              /* Warna ikon saat hover */
+}
+
+/* Gaya untuk bagian-bagian halaman */
+.section {
+    padding: 80px 0;                        /* Padding atas dan bawah */
+}
+
+/* Gaya untuk judul bagian */
+.section-title {
+    color: var(--text-color);               /* Warna teks */
+    font-weight: 700;                       /* Tebal font */
+    text-align: center;                     /* Rata tengah */
+    margin-bottom: 50px;                    /* Margin bawah */
+    text-transform: uppercase;              /* Huruf kapital semua */
+}
+
+/* Hero Section - Bagian utama halaman beranda */
+.hero {
+    height: 80vh;                           /* Tinggi 80% dari viewport */
+    display: flex;                          /* Gunakan flexbox */
+    align-items: center;                    /* Sejajarkan konten ke tengah secara vertikal */
+    justify-content: center;                /* Sejajarkan konten ke tengah secara horizontal */
+    text-align: center;                     /* Rata tengah teks */
+}
+
+.hero h1 {
+    font-size: 4rem;                        /* Ukuran font besar */
+    font-weight: 700;                       /* Tebal font */
+    color: var(--text-color);               /* Warna teks */
+}
+
+.dark-mode .hero h1 {
+    color: var(--accent-color);             /* Warna khusus untuk tema gelap */
+}
+
+.hero h3 {
+    font-size: 2rem;                        /* Ukuran font sedang */
+    color: var(--text-secondary-color);     /* Warna teks sekunder */
+    margin-bottom: 20px;                    /* Margin bawah */
+}
+
+.hero p {
+    max-width: 600px;                       /* Lebar maksimum paragraf */
+    margin: 0 auto 30px auto;               /* Margin otomatis kiri/kanan dan bawah */
+}
+
+/* Gaya untuk tombol kustom */
+.btn-custom {
+    background-color: var(--accent-color);   /* Warna latar */
+    border: 2px solid var(--accent-color);  /* Border */
+    color: #ffffff;                         /* Warna teks */
+    padding: 12px 30px;                     /* Padding dalam tombol */
+    border-radius: 5px;                     /* Sudut melengkung */
+    text-decoration: none;                  /* Tanpa dekorasi teks */
+    transition: all 0.3s ease;              /* Transisi saat hover */
+}
+
+.dark-mode .btn-custom {
+    color: #000;                            /* Warna teks untuk tema gelap */
+}
+
+.btn-custom:hover {
+    background-color: var(--accent-hover-color); /* Warna latar saat hover */
+    border-color: var(--accent-hover-color);     /* Warna border saat hover */
+}
+
+/* CV & Portfolio Items - Gaya untuk item CV dan portofolio */
+.cv-item, .card, .timeline-content {
+    background-color: var(--secondary-color); /* Warna latar */
+    border: 1px solid var(--border-color);    /* Border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s, border-color 0.3s; /* Transisi saat hover */
+}
+
+.cv-item {
+    padding: 20px;                           /* Padding dalam item CV */
+    margin-bottom: 20px;                     /* Margin bawah */
+    border-left: 4px solid var(--accent-color); /* Border kiri dengan warna aksen */
+    border-radius: 5px;                      /* Sudut melengkung */
+}
+
+.card:hover, .timeline-content:hover {
+    transform: translateY(-5px);             /* Efek angkat saat hover */
+    box-shadow: 0 8px 15px var(--shadow-color); /* Bayangan saat hover */
+}
+
+.cv-item h4, .card-title, .timeline-content h4 {
+    color: var(--accent-color);              /* Warna judul dengan warna aksen */
+}
+
+.cv-item .date, .timeline-content .date {
+    color: var(--text-secondary-color);      /* Warna tanggal */
+    font-style: italic;                      /* Gaya miring */
+}
+
+/* Contact Form - Gaya untuk formulir kontak */
+.form-control {
+    background-color: var(--secondary-color); /* Warna latar input */
+    border: 1px solid var(--border-color);    /* Border */
+    color: var(--text-color);                /* Warna teks */
+}
+
+.form-control:focus {
+    background-color: var(--secondary-color); /* Warna latar saat fokus */
+    border-color: var(--accent-color);       /* Warna border saat fokus */
+    color: var(--text-color);                /* Warna teks saat fokus */
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25); /* Bayangan fokus untuk tema terang */
+}
+
+.dark-mode .form-control:focus {
+     box-shadow: 0 0 0 0.25rem rgba(100, 255, 218, 0.25); /* Bayangan fokus untuk tema gelap */
+}
+
+.contact-icon {
+    font-size: 2rem;                        /* Ukuran ikon kontak */
+    color: var(--accent-color);             /* Warna ikon kontak */
+    margin-right: 15px;                     /* Margin kanan */
+}
+
+/* Footer - Bagian bawah halaman */
+footer {
+    background-color: var(--secondary-color); /* Warna latar footer */
+    padding: 20px 0;                         /* Padding atas dan bawah */
+    text-align: center;                      /* Rata tengah teks */
+    border-top: 1px solid var(--border-color); /* Border atas */
+    color: var(--text-secondary-color);      /* Warna teks */
+    transition: background-color 0.3s, border-color 0.3s; /* Transisi saat tema berubah */
+}
+
+/* Timeline specifics for dark mode - Gaya khusus untuk timeline dalam tema gelap */
+.dark-mode .timeline-item::after {
+    background-color: var(--primary-color);  /* Warna latar titik timeline untuk tema gelap */
+}
+
+/* Gaya untuk gambar dalam kartu */
+.card .card-img-top {
+    height: 200px;                          /* Tinggi gambar */
+    object-fit: cover;                      /* Gambar menutupi area dengan proporsi tetap */
+}
