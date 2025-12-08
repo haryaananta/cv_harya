@@ -13,7 +13,7 @@
 $host = "localhost";          // Host database (localhost untuk lokal)
 $user = "root";               // Nama pengguna database
 $pass = "apkharya";           // Kata sandi database
-$db   = "dbcv";               // Nama database
+$db   = "ananta_db";               // Nama database
 
 // Membuat koneksi ke database menggunakan fungsi mysqli_connect
 $koneksi = mysqli_connect($host, $user, $pass, $db);
